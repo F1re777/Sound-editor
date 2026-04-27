@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Audio Alchemy Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/tone@14.7.77/build/Tone.js"></script>
+
+<meta name="apple-mobile-web-app-title" content="Alchemy">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<link rel="apple-touch-icon" href="icon.png">
+
+</head>
+<body>
+    <div class="editor-container">
+        <h1>🎵 Audio Alchemy</h1>
+        
+        <div class="upload-section">
+            <input type="file" id="audioUpload" accept="audio/*,video/*">
+            <label for="audioUpload" class="file-label">📂 Open Files / Camera Roll</label>
+            <div id="status">Status: Waiting for file...</div>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label>Position <span id="timeDisplay">0.00s</span></label>
+                <div class="slider-row">
+                    <input type="range" id="seekBar" min="0" max="100" value="0" step="0.01">
+                    <button class="mini-reset" onclick="resetSlider('seekBar', 0)">↺</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Speed</label>
+                <div class="slider-row">
+                    <input type="range" id="speed" min="0.1" max="3" step="0.01" value="1">
+                    <button class="mini-reset" onclick="resetSlider('speed', 1)">↺</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Pitch (Semitones)</label>
+                <div class="slider-row">
+                    <input type="range" id="pitch" min="-24" max="24" step="1" value="0">
+                    <button class="mini-reset" onclick="resetSlider('pitch', 0)">↺</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Volume</label>
+                <div class="slider-row">
+                    <input type="range" id="quality" min="0" max="1" step="0.01" value="0">
+                    <button class="mini-reset" onclick="resetSlider('quality', 0)">↺</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Reverb (Space)</label>
+                <div class="slider-row">
+                    <input type="range" id="reverb" min="0" max="1" step="0.01" value="0">
+                    <button class="mini-reset" onclick="resetSlider('reverb', 0)">↺</button>
+                </div>
+            </div>
+
+            <div class="button-grid">
+                <button id="playBtn" class="primary">▶️ PLAY</button>
+                <div class="action-row">
+                    <button id="stopBtn" class="danger">⏹ Stop</button>
+                    <button id="reverseBtn" class="secondary">🔄 Reverse</button>
+                    <button id="loopBtn" class="secondary">🔁 Loop: Off</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-text">Created 4/26/2026</div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
